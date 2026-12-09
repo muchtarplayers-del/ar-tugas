@@ -1,0 +1,444 @@
+/* AR Tugas — styles.css
+ * Mobile-first, gaya padat, mode gelap otomatis.
+ * Semua target sentuh >= 44px.
+ */
+
+:root {
+  --accent: #1565c0;
+  --accent-dark: #0d47a1;
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --surface-2: #eef1f4;
+  --text: #16202a;
+  --text-dim: #5b6b7a;
+  --border: #d5dde4;
+  --danger: #c62828;
+  --fab-shadow: rgba(21, 101, 192, 0.4);
+  --sheet-shadow: rgba(0, 0, 0, 0.25);
+  --radius: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #64a8e8;
+    --accent-dark: #90c2f2;
+    --bg: #10151a;
+    --surface: #1a2129;
+    --surface-2: #232d38;
+    --text: #e8eef4;
+    --text-dim: #93a5b5;
+    --border: #33404d;
+    --danger: #ef7a7a;
+    --fab-shadow: rgba(0, 0, 0, 0.55);
+    --sheet-shadow: rgba(0, 0, 0, 0.6);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 96px; /* ruang untuk tombol melayang */
+}
+
+/* ---------- kepala ---------- */
+
+/* Kepala + chip saring dibungkus SATU wadah sticky (.topbar di
+ * index.html) yang menempel di atas; dengan begitu chip tidak butuh
+ * offset top yang ditebak dari tinggi header. */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 8px 10px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.app-count {
+  margin: 1px 0 0;
+  font-size: 12.5px;
+  color: var(--text-dim);
+}
+
+.icon-btn {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.icon-btn:active {
+  background: var(--surface-2);
+}
+
+/* ---------- chip saring ---------- */
+
+.chips {
+  /* Tidak sticky sendiri: ikut menempel lewat wadah .topbar. */
+  display: flex;
+  gap: 6px;
+  padding: 8px 12px;
+  background: var(--bg);
+}
+
+.chip {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-dim);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  .chip-active {
+    color: #0b1520;
+  }
+}
+
+/* ---------- daftar tugas ---------- */
+
+.content {
+  padding: 2px 12px 0;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.task {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  min-height: 52px;
+}
+
+.task-check {
+  position: relative; /* jangkar bagi checkbox yang position:absolute */
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.task-check input {
+  position: absolute;
+  opacity: 0;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.task-check .box {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--text-dim);
+  border-radius: 6px;
+  position: relative;
+  pointer-events: none;
+}
+
+.task-check input:checked + .box {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.task-check input:checked + .box::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 3px;
+  width: 6px;
+  height: 12px;
+  border: solid #ffffff;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+.task-check input:focus-visible + .box {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.task-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  padding: 8px 10px 8px 2px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.task-done .task-title {
+  color: var(--text-dim);
+  text-decoration: line-through;
+}
+
+/* ---------- keadaan kosong ---------- */
+
+.empty {
+  padding: 36px 20px;
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+/* ---------- tombol melayang ---------- */
+
+.fab {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 30;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 14px var(--fab-shadow);
+}
+
+@media (prefers-color-scheme: dark) {
+  .fab {
+    color: #0b1520;
+  }
+}
+
+.fab:active {
+  background: var(--accent-dark);
+}
+
+/* ---------- lembar bawah ---------- */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+  background: var(--surface);
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -4px 24px var(--sheet-shadow);
+}
+
+.sheet-title {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.sheet-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px; /* >=16px mencegah zoom otomatis di peramban HP */
+}
+
+.sheet-input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+  border-color: var(--accent);
+}
+
+.sheet-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.sheet-spacer {
+  flex: 1 1 auto;
+}
+
+.btn {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  .btn-primary {
+    color: #0b1520;
+  }
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.btn-danger {
+  background: transparent;
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* ---------- menu ---------- */
+
+.menu-item {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu-usage {
+  margin: 10px 2px 0;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.menu-note {
+  margin: 6px 2px 0;
+  font-size: 12.5px;
+  color: var(--text-dim);
+}
+
+/* ---------- toast ---------- */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(8px);
+  z-index: 60;
+  max-width: calc(100vw - 32px);
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #26313c;
+  color: #f2f6fa;
+  font-size: 13.5px;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  .toast {
+    background: #e8eef4;
+    color: #16202a;
+  }
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ---------- layar lebih lebar ---------- */
+
+@media (min-width: 600px) {
+  .chips {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+}

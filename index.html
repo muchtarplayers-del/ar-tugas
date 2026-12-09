@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1565c0">
+  <meta name="description" content="AR Tugas — pengelola tugas pribadi. Cepat, offline, tanpa akun.">
+  <title>AR Tugas</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="topbar">
+    <header class="app-header">
+      <div class="header-main">
+        <h1 class="app-title">AR Tugas</h1>
+        <p class="app-count" id="taskCount">Tidak ada tugas aktif</p>
+      </div>
+      <button type="button" class="icon-btn" id="menuBtn" aria-label="Menu cadangan dan lainnya">&#8942;</button>
+    </header>
+
+    <nav class="chips" aria-label="Saring tugas">
+      <button type="button" class="chip chip-active" data-filter="semua" aria-pressed="true">Semua</button>
+      <button type="button" class="chip" data-filter="aktif" aria-pressed="false">Aktif</button>
+      <button type="button" class="chip" data-filter="selesai" aria-pressed="false">Selesai</button>
+    </nav>
+  </div>
+
+  <main class="content">
+    <ul class="task-list" id="taskList"></ul>
+    <div class="empty" id="emptyState" hidden>
+      <p id="emptyText">Belum ada tugas. Ketuk tombol + untuk menambah tugas pertama.</p>
+    </div>
+  </main>
+
+  <button type="button" class="fab" id="fabAdd" aria-label="Tambah tugas">+</button>
+
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <!-- Lembar tambah tugas -->
+  <section class="sheet" id="addSheet" hidden aria-label="Tambah tugas">
+    <h2 class="sheet-title">Tugas baru</h2>
+    <input type="text" class="sheet-input" id="addInput" placeholder="Tulis judul tugas..." autocomplete="off" maxlength="200">
+    <div class="sheet-actions">
+      <button type="button" class="btn btn-ghost" id="addCancel">Batal</button>
+      <button type="button" class="btn btn-primary" id="addSave">Simpan</button>
+    </div>
+  </section>
+
+  <!-- Lembar edit tugas -->
+  <section class="sheet" id="editSheet" hidden aria-label="Ubah tugas">
+    <h2 class="sheet-title">Ubah tugas</h2>
+    <input type="text" class="sheet-input" id="editInput" autocomplete="off" maxlength="200">
+    <div class="sheet-actions">
+      <button type="button" class="btn btn-danger" id="editDelete">Hapus</button>
+      <span class="sheet-spacer"></span>
+      <button type="button" class="btn btn-ghost" id="editCancel">Batal</button>
+      <button type="button" class="btn btn-primary" id="editSave">Simpan</button>
+    </div>
+  </section>
+
+  <!-- Lembar menu -->
+  <section class="sheet" id="menuSheet" hidden aria-label="Menu">
+    <h2 class="sheet-title">Menu</h2>
+    <button type="button" class="menu-item" id="menuExport">Ekspor cadangan (unduh JSON)</button>
+    <button type="button" class="menu-item" id="menuImport">Impor cadangan (pulihkan dari JSON)</button>
+    <p class="menu-usage" id="menuUsage"></p>
+    <p class="menu-note">Cadangan berguna bila data peramban terhapus atau pindah alamat aplikasi: ekspor dari tempat lama, impor di tempat baru.</p>
+    <div class="sheet-actions">
+      <button type="button" class="btn btn-ghost" id="menuClose">Tutup</button>
+    </div>
+  </section>
+
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/tasks.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
